@@ -1,5 +1,7 @@
 package org.example;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -51,9 +53,46 @@ public class Main {
         System.out.println(cat2.animal());
         System.out.println(cat2.equals(cat3));
 
-        System.out.println("Feed norm for Hourse: " + horse.species().feedInGramPerDay() + " gram.");
+        System.out.println("Feed norm for Hours: " + horse.species().feedInGramPerDay() + " gram.");
         List<Animal> tomasAnimals = animals.stream().filter(animal -> animal.owner().name().equals(tomas.name())).toList();
         System.out.println("Tomas has " + tomasAnimals.size() + " animals.");
         tomasAnimals.forEach(animal -> System.out.println(animal.animal()));
+
+        System.out.println();
+        System.out.println("==============================");
+        System.out.println("|     Theme: BankService      |");
+        System.out.println("==============================");
+
+        BankService bankService = new BankService();
+        Client client1 = new Client("Peter", "Hase", 1);
+        Client client2 = new Client("Max", "Fox", 2);
+
+        String accountNumberOfClient1 = bankService.openAccount(client1);
+        String accountNumberOfClient2 = bankService.openAccount(client2);
+
+       Account accountOfClient1 = bankService.accounts.stream()
+               .filter(account -> account.getAccountNumber().equals(accountNumberOfClient1)).findFirst().get();
+       Account accountOfClient2 = bankService.accounts.stream()
+               .filter(account -> account.getAccountNumber().equals(accountNumberOfClient2)).findFirst().get();
+
+        accountOfClient1.setBalance(new BigDecimal("1234.57"));
+        accountOfClient2.setBalance(new BigDecimal("12.33"));
+
+        System.out.println(accountOfClient1);
+        System.out.println(accountOfClient2);
+
+        bankService.transferMoney(accountNumberOfClient1, accountNumberOfClient2, new BigDecimal("100.57"));
+        System.out.println(">>> Updated info:");
+        System.out.println(accountOfClient1);
+        System.out.println(accountOfClient2);
+
+        BigDecimal moneyToTransfer = BigDecimal.valueOf(100.57 / 2).setScale(2, RoundingMode.HALF_UP);
+        bankService.transferMoney(accountNumberOfClient1, accountNumberOfClient2, moneyToTransfer);
+
+        System.out.println(">>> Money to transfer: " + moneyToTransfer);
+        System.out.println(accountOfClient1);
+        System.out.println(accountOfClient2);
+
+
     }
 }
