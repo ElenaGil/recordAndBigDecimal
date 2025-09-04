@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 import java.util.*;
 
 public class BankService {
-    public Set<Account> accounts = new HashSet<Account>();
+    public Set<Account> accounts = new HashSet<>();
 
     public String openAccount(Client client) {
         String newAccountNum = UUID.randomUUID().toString();
